@@ -79,11 +79,30 @@ Custom WADs can be loaded with `-file`.
 
 ## Run
 
-Put an IWAD from the table above in `native\wad\`, then:
+Put an IWAD from the table above in `wad\`, then:
 
 ```bat
 run.bat
 ```
+
+Name the Ultimate DOOM IWAD `doomu.wad` (not `doom.wad`) so the engine enables
+Episode 4.
+
+To keep several games installed, put each IWAD in its own folder
+(`wad\games\doom2\doom2.wad`, `wad\games\ultimate\doomu.wad`,
+`wad\games\tnt\tnt.wad`, `wad\games\plutonia\plutonia.wad`) and use the
+launchers:
+
+| Launcher             | Game                              |
+|----------------------|-----------------------------------|
+| `play-doom2.bat`     | DOOM II: Hell on Earth            |
+| `play-ultimate.bat`  | The Ultimate DOOM (E1–E4)         |
+| `play-tnt.bat`       | Final DOOM: TNT: Evilution        |
+| `play-plutonia.bat`  | Final DOOM: The Plutonia Exp.     |
+| `play-shareware.bat` | DOOM Shareware (`wad\doom1.wad`)  |
+
+Extra arguments are passed through: `play-doom2.bat -warp 15`,
+`play-ultimate.bat -warp 4 1`, `play-doom2.bat -fullscreen`.
 
 | Option          | Effect                     |
 |-----------------|----------------------------|
