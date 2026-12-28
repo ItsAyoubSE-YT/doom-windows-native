@@ -1,0 +1,11 @@
+obj/
+/doom-windows-native.exe
+/doom-windows-native-embedded.exe
+wad/
+*.wad
+*.WAD
+*.pdb
+*.ilk
+*.obj
+*.res
+*.exe

@@ -1,0 +1,90 @@
+<div align="center">
+
+# Native Windows DOOM
+
+**id Software's 1993 classic, running natively on a modern Windows desktop.**
+
+![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
+![Language](https://img.shields.io/badge/language-C-00599C?logo=c&logoColor=white)
+![Video](https://img.shields.io/badge/video-DirectX%2012-0066CC?logo=windows&logoColor=white)
+![Build](https://img.shields.io/badge/build-32--bit-555)
+
+</div>
+
+---
+
+## About
+
+A platform layer for id's `linuxdoom-1.10`, ported to Windows. This repo holds
+only the port; the engine comes from
+[id-Software/DOOM](https://github.com/id-Software/DOOM) and is left untouched
+apart from the one-line `r_things.c` bounds fix (applied automatically by
+`build.bat`).
+
+| Area  | Backend                          |
+|-------|----------------------------------|
+| Video | DirectX 12 (DXGI flip model)     |
+| Input | Win32 window and raw mouse       |
+| Sound | WinMM (`waveOut`), 8 mixed SFX   |
+| Music | OPL3 emulation (Nuked-OPL3)      |
+
+## Requirements
+
+- Windows 10/11 and a DirectX 12-capable GPU (falls back to WARP)
+- Visual Studio 2022 C++ build tools with the Windows 10/11 SDK
+  ("Desktop development with C++")
+- Your own `doom.wad` (no game data is included)
+
+## Build
+
+From the parent of this repo:
+
+```bat
+git clone https://github.com/id-Software/DOOM.git
+cd DOOM
+git clone https://github.com/ItsAyoubSE-YT/doom-windows-native.git native
+cd native
+build.bat
+```
+
+`build.bat` locates the engine in `..\linuxdoom-1.10` or
+`..\DOOM\linuxdoom-1.10` (or set `DOOM_SRC`), finds the Visual Studio build
+tools via `vswhere`, applies the engine fix, compiles everything with MSVC and
+links `doom-windows-native.exe`.
+
+```bat
+build.bat x64
+```
+
+builds a 64-bit executable instead; the default is 32-bit to match the engine.
+
+## Run
+
+Put your `doom.wad` (or `doom1.wad`) in `native\wad\`, then:
+
+```bat
+run.bat
+```
+
+| Option          | Effect                     |
+|-----------------|----------------------------|
+| `-fullscreen`   | Start in fullscreen        |
+| `Alt` + `Enter` | Toggle fullscreen          |
+
+The executables are native Windows GUI binaries (no console window). If
+startup fails (for example the WAD is missing), the error is shown in a
+message box; stderr redirection still works when launched from a terminal.
+
+Set `DOOMWADDIR` to load the WAD from another folder. Saves and `.doomrc` go to
+`%APPDATA%\linuxdoom`.
+
+> [!NOTE]
+> `build.bat` also builds `doom-windows-native-embedded.exe` with `wad\doom.wad` embedded as a
+> resource when that file exists. Don't share the result unless the WAD's
+> license allows it.
+
+## Credits and licenses
+
+- **Windows port:** Copyright (C) 2026 Ayoub Assouar, GPL v2
+- **Engine:** id Software, GPL (see [`LICENSE`](LICENSE))
+- **OPL3 emulator:** Nuked-OPL3, commit `267ec68`, LGPL (see [`LICENSE.Nuked-OPL3`](LICENSE.Nuked-OPL3))
