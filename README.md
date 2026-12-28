@@ -33,7 +33,7 @@ apart from the one-line `r_things.c` bounds fix (applied automatically by
 - Windows 10/11 and a DirectX 12-capable GPU (falls back to WARP)
 - Visual Studio 2022 C++ build tools with the Windows 10/11 SDK
   ("Desktop development with C++")
-- Your own `doom.wad` (no game data is included)
+- Your own DOOM IWAD (`doom.wad`, `doom1.wad`, `doomu.wad`, `doom2.wad`, `tnt.wad`, `plutonia.wad`, or `doom2f.wad` — no game data is included)
 
 ## Build
 
@@ -58,9 +58,28 @@ build.bat x64
 
 builds a 64-bit executable instead; the default is 32-bit to match the engine.
 
+## Supported games
+
+The engine auto-detects the game from the IWAD filename, so it runs the whole
+classic Doom family — not just DOOM 1:
+
+| IWAD file       | Game                          | Maps           |
+|-----------------|-------------------------------|----------------|
+| `doom1.wad`     | DOOM Shareware                | E1M1–E1M9      |
+| `doom.wad`      | DOOM Registered               | E1M1–E3M9      |
+| `doomu.wad`     | The Ultimate DOOM (retail)    | E1M1–E4M9      |
+| `doom2.wad`     | DOOM II: Hell on Earth        | MAP01–MAP32    |
+| `tnt.wad`       | Final DOOM: TNT: Evilution    | MAP01–MAP32    |
+| `plutonia.wad`  | Final DOOM: The Plutonia Exp. | MAP01–MAP32    |
+| `doom2f.wad`    | DOOM II (French)              | MAP01–MAP32    |
+
+IWADs are searched in this order: `doom2f.wad`, `doom2.wad`, `plutonia.wad`,
+`tnt.wad`, `doomu.wad`, `doom.wad`, `doom1.wad` (first one found wins).
+Custom WADs can be loaded with `-file`.
+
 ## Run
 
-Put your `doom.wad` (or `doom1.wad`) in `native\wad\`, then:
+Put an IWAD from the table above in `native\wad\`, then:
 
 ```bat
 run.bat
